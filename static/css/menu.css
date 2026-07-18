@@ -1,0 +1,134 @@
+/* ==========================================================
+   menu.css — верхняя навигация, палитра беж / чёрный / белый
+   Подключение: {% static 'css/menu.css' %} в base.html
+   ========================================================== */
+
+:root{
+  --cream:      #EFE8DA;   /* фон шапки */
+  --cream-soft: #F7F3EA;
+  --ink:        #1B1814;   /* текст / акцент */
+  --ink-soft:   #57534A;   /* приглушённый текст */
+  --line:       #C9BCA0;   /* разделительная линия */
+  --paper:      #FAF8F3;   /* тёплый белый */
+}
+
+.topnav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+  padding:18px clamp(20px, 5vw, 56px);
+  background:var(--cream);
+  border-bottom:1px solid var(--line);
+  font-family:'Manrope', system-ui, sans-serif;
+}
+
+.topnav__brand{
+  display:flex;
+  align-items:baseline;
+  gap:6px;
+  font-family:'Fraunces', Georgia, serif;
+  font-weight:600;
+  font-size:20px;
+  color:var(--ink);
+  text-decoration:none;
+  letter-spacing:0.01em;
+  white-space:nowrap;
+}
+
+.topnav__brand span{
+  font-family:'Manrope', system-ui, sans-serif;
+  font-weight:400;
+  font-size:13px;
+  color:var(--ink-soft);
+}
+
+.topnav__links{
+  display:flex;
+  align-items:center;
+  gap:clamp(16px, 3vw, 36px);
+  list-style:none;
+  margin:0;
+  padding:0;
+}
+
+.topnav__link{
+  position:relative;
+  display:inline-block;
+  padding:6px 2px;
+  font-size:14.5px;
+  font-weight:500;
+  letter-spacing:0.01em;
+  color:var(--ink-soft);
+  text-decoration:none;
+  transition:color .25s ease;
+}
+
+/* подчёркивание, выезжающее при наведении */
+.topnav__link::after{
+  content:"";
+  position:absolute;
+  left:0; bottom:0;
+  width:100%;
+  height:1px;
+  background:var(--ink);
+  transform:scaleX(0);
+  transform-origin:right;
+  transition:transform .3s cubic-bezier(.65,0,.35,1);
+}
+
+.topnav__link:hover,
+.topnav__link:focus-visible{
+  color:var(--ink);
+}
+
+.topnav__link:hover::after,
+.topnav__link:focus-visible::after{
+  transform:scaleX(1);
+  transform-origin:left;
+}
+
+.topnav__link:focus-visible{
+  outline:2px solid var(--ink);
+  outline-offset:4px;
+  border-radius:2px;
+}
+
+/* активный пункт — постоянное подчёркивание */
+.topnav__link.is-active{
+  color:var(--ink);
+}
+.topnav__link.is-active::after{
+  transform:scaleX(1);
+  transform-origin:left;
+}
+
+/* неактивный / "скоро" пункт */
+.topnav__link.is-soon{
+  color:var(--line);
+  cursor:default;
+}
+.topnav__link.is-soon::after{
+  display:none;
+}
+
+/* --------------------- мобильная адаптация --------------------- */
+@media (max-width:560px){
+  .topnav{
+    flex-wrap:wrap;
+    row-gap:10px;
+  }
+  .topnav__links{
+    width:100%;
+    gap:20px;
+    overflow-x:auto;
+    padding-bottom:2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .topnav__link,
+  .topnav__link::after{
+    transition:none;
+  }
+}

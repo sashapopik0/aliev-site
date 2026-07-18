@@ -1,0 +1,23 @@
+
+ 
+<nav class="topnav">
+  <a class="topnav__brand" href="{% url 'index' %}">
+    Автор<span>·заметки</span>
+  </a>
+ 
+  <ul class="topnav__links">
+    <li>
+      <a class="topnav__link is-active" href="{% url 'index' %}">Статьи</a>
+    </li>
+ 
+    {% comment %}
+    <li>
+      <a class="topnav__link" href="{% url 'about' %}">Об авторе</a>
+    </li>
+    {% endcomment %}
+    <li>
+      <span class="topnav__link is-soon" aria-disabled="true">Об авторе</span>
+    </li>
+  </ul>
+</nav>
+ 

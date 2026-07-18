@@ -10,8 +10,8 @@
     <title>{{ page_name }}</title>
 </head>
 <body>
+    {% include 'menu.html' %}
     <header>
-        {% include 'menu.html' %}
         {% block header %}
         {% endblock %}
     </header>

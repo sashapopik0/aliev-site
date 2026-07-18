@@ -1,0 +1,15 @@
+{% extends 'base/base.html' %}
+
+{% block main %}
+  <form method="POST" action="{% url 'login' %}" class="auth-form">
+    {% csrf_token %}
+
+    <label for="inputName">Имя:</label>
+    <input type="text" id="inputName" name="name" required>
+
+    <label for="inputPassword">Пароль:</label>
+    <input type="password" id="inputPassword" name="password" required/>
+
+    <button type="submit">Войти</button>
+  </form>
+{% endblock %}

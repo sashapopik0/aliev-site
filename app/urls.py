@@ -1,6 +1,7 @@
 from django.urls import path
-from .views import index
+from .views import articles, login_admin
 
 urlpatterns = [
-    path("", index, name="index"),
+    path("", articles, name="articles"),
+    path("login/", login_admin, name="login"),
 ]

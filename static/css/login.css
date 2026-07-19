@@ -1,0 +1,168 @@
+/* ==========================================================
+   login.css — форма авторизации, палитра беж / чёрный / белый
+   Подключение: {% static 'css/login.css' %}
+   Использует те же переменные, что и menu.css (--cream, --ink и т.д.)
+   ========================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Manrope:wght@400;500;600;700&display=swap');
+
+:root{
+  --cream:      #EFE8DA;
+  --cream-soft: #F7F3EA;
+  --ink:        #1B1814;
+  --ink-soft:   #6B665A;
+  --line:       #DCD2BC;
+  --paper:      #FAF8F3;
+}
+
+/* -------------------- страница -------------------- */
+.auth-page{
+  flex:1;
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:48px 20px;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(27,24,20,0.035), transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(27,24,20,0.035), transparent 40%),
+    var(--cream);
+  font-family:'Manrope', system-ui, sans-serif;
+}
+
+body{
+    color:var(--ink-soft);
+}
+
+
+/* -------------------- карточка формы -------------------- */
+.auth-form{
+  width:100%;
+  max-width:380px;
+  display:flex;
+  flex-direction:column;
+  gap:22px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:clamp(28px, 5vw, 44px);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.6) inset,
+    0 24px 48px -24px rgba(27,24,20,0.22);
+}
+
+.auth-form__head{
+  text-align:center;
+  margin-bottom:4px;
+}
+
+.auth-form__head h1{
+  font-family:'Fraunces', Georgia, serif;
+  font-weight:600;
+  font-size:30px;
+  color:var(--ink);
+  letter-spacing:-0.01em;
+  margin:0 0 6px;
+}
+
+.auth-form__head p{
+  margin:0;
+  font-size:14px;
+  color:var(--ink-soft);
+}
+
+/* -------------------- поля -------------------- */
+.field{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.field label{
+  font-size:13px;
+  font-weight:600;
+  color:var(--ink);
+  letter-spacing:0.01em;
+}
+
+.field input{
+  appearance:none;
+  -webkit-appearance:none;
+  width:100%;
+  padding:13px 16px;
+  font-family:'Manrope', system-ui, sans-serif;
+  font-size:15px;
+  color:var(--ink);
+  background:var(--cream-soft);
+  border:1px solid var(--line);
+  border-radius:12px;
+  outline:none;
+  transition:border-color .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+
+.field input::placeholder{
+  color:#B3AA95;
+}
+
+.field input:hover{
+  border-color:#C6B892;
+}
+
+.field input:focus{
+  background:var(--paper);
+  border-color:var(--ink);
+  box-shadow:0 0 0 3px rgba(27,24,20,0.08);
+}
+
+/* автозаполнение браузера — убираем синий/жёлтый фон */
+.field input:-webkit-autofill{
+  -webkit-text-fill-color:var(--ink);
+  -webkit-box-shadow:0 0 0 1000px var(--cream-soft) inset;
+  transition:background-color 9999s ease-in-out 0s;
+}
+
+/* -------------------- кнопка -------------------- */
+.auth-form button{
+  margin-top:6px;
+  padding:14px 16px;
+  font-family:'Manrope', system-ui, sans-serif;
+  font-size:15px;
+  font-weight:600;
+  letter-spacing:0.01em;
+  color:var(--paper);
+  background:var(--ink);
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  transition:transform .15s ease, background-color .2s ease, box-shadow .2s ease;
+}
+
+.auth-form button:hover{
+  background:#2A2620;
+  box-shadow:0 10px 24px -12px rgba(27,24,20,0.45);
+}
+
+.auth-form button:active{
+  transform:translateY(1px);
+}
+
+.auth-form button:focus-visible{
+  outline:2px solid var(--ink);
+  outline-offset:3px;
+}
+
+/* -------------------- адаптация -------------------- */
+@media (max-width:420px){
+  .auth-form{
+    border-radius:16px;
+    box-shadow:none;
+    border:1px solid var(--line);
+  }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .field input,
+  .auth-form button{
+    transition:none;
+  }
+}

@@ -1,15 +1,31 @@
 {% extends 'base/base.html' %}
+{% load static %}
+
+{% block css %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'css/login.css' %}">
+{% endblock %}
 
 {% block main %}
-  <form method="POST" action="{% url 'login' %}" class="auth-form">
-    {% csrf_token %}
+  <div class="auth-page">
+    <form action="{% url 'login' %}" class="auth-form">
+      {% csrf_token %}
 
-    <label for="inputName">Имя:</label>
-    <input type="text" id="inputName" name="name" required>
+      <div class="auth-form__head">
+        <h1>Вход</h1>
+      </div>
 
-    <label for="inputPassword">Пароль:</label>
-    <input type="password" id="inputPassword" name="password" required/>
+      <div class="field">
+        <label for="inputName">Имя</label>
+        <input type="text" id="inputName" name="name" placeholder="Ваше имя" required>
+      </div>
 
-    <button type="submit">Войти</button>
-  </form>
+      <div class="field">
+        <label for="inputPassword">Пароль</label>
+        <input type="password" id="inputPassword" name="password" placeholder="••••••••" required>
+      </div>
+
+      <button type="submit">Войти</button>
+    </form>
+  </div>
 {% endblock %}

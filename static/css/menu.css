@@ -18,10 +18,27 @@
 html, body{
   margin:0;
   padding:0;
+  height:100%;
 }
 
 *{
   box-sizing:border-box;
+}
+
+/* body растягивается на весь экран, main занимает всё свободное
+   пространство между шапкой и футером — это даёт возможность
+   центрировать контент внутри main по вертикали на любой странице */
+body{
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+  background:var(--cream);
+}
+
+main{
+  flex:1 1 auto;
+  display:flex;
+  flex-direction:column;
 }
 
 /* -------------------------- шапка -------------------------- */

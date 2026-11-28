@@ -1,15 +1,11 @@
-
- 
 <nav class="topnav">
-  <a class="topnav__brand" href="{% url 'articles' %}">
-    Автор<span>·заметки</span>
-  </a>
- 
+  <a class="topnav__brand" href="{% url 'articles' %}">Статьи для просмотра</a>
+
   <ul class="topnav__links">
     <li>
       <a class="topnav__link is-active" href="{% url 'articles' %}">Статьи</a>
     </li>
- 
+
     {% comment %}
     <li>
       <a class="topnav__link" href="{% url 'about' %}">Об авторе</a>
@@ -17,13 +13,14 @@
     {% endcomment %}
 
     {% if request.user.is_authenticated %}
-    <li>
+      <li>
         <a class="topnav__link is-active" href="#">Написать статью</a>
-    </li>
+      </li>
+      
+      <li><a class="topnav__link is-active" href="{% url 'logout' %}">Выйти</a></li>
     {% endif %}
     <li>
       <span class="topnav__link is-soon" aria-disabled="true">Об авторе</span>
     </li>
   </ul>
 </nav>
- 

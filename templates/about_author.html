@@ -1,0 +1,58 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block css %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'css/author.css' %}" />
+{% endblock %}
+
+{% block main %}
+  <div class="author">
+    <div class="author__inner">
+      <section class="author-hero">
+        <p class="author-hero__quote">Закон работает тогда, когда его понимают.</p>
+        <p class="author-hero__name">Алиев Вадим Физулиевич</p>
+      </section>
+
+      <div class="author-body">
+        <div class="author-text">
+          <h2>Об авторе</h2>
+          <p>Меня зовут Вадим Алиев. Обучаюсь в Институте правового консалтинга МГЮА имени О. Е. Кутафина по направлению «Юриспруденция». Родился в Дербенте, а с раннего возраста живу в Красногорске Московской области.</p>
+          <p>Учёбу совмещаю с практической работой: я староста учебной группы, состою в Студенческом научном обществе, стажируюсь в юридической клинике «Pro Bono» и прохожу обучение в военном учебном центре при университете. Первую практику проходил в Московском областном суде.</p>
+          <p>Меня интересуют государственная служба, правовое обеспечение работы органов власти, финансовый контроль и соблюдение законности. На этом сайте я публикую свои статьи.</p>
+        </div>
+
+        <aside class="author-aside">
+          <figure class="author-photo">
+            <img src="{% static 'images/author.png' %}" alt="Вадим Алиев" width="900" height="1125" />
+            <figcaption>Вадим Алиев</figcaption>
+          </figure>
+
+          <ul class="author-notes">
+            <li>Родился в Дербенте, вырос в Красногорске.</li>
+            <li>Первая практика: Московский областной суд, оценка «отлично».</li>
+            <li>Староста группы: связываю студентов с преподавателями.</li>
+          </ul>
+        </aside>
+      </div>
+
+      <section class="author-now">
+        <h2>Сейчас</h2>
+        <div class="author-now__grid">
+          <div class="author-now__item">
+            <p class="author-now__label">учится</p>
+            <p class="author-now__value">2 курс МГЮА, «Юриспруденция»</p>
+          </div>
+          <div class="author-now__item">
+            <p class="author-now__label">осваивает</p>
+            <p class="author-now__value">Бухгалтерский учёт и финансовый контроль в прокурорской деятельности</p>
+          </div>
+          <div class="author-now__item">
+            <p class="author-now__label">интересуется</p>
+            <p class="author-now__value">Государственная служба и государственное управление</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+{% endblock %}

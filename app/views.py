@@ -37,3 +37,9 @@ def login_admin(request):
 def user_logout(request) -> HttpResponse:
     logout(request)
     return redirect("/")
+
+def about_author(request) -> HttpResponse:
+    context = {
+        "page_name" : 'Об авторе'
+    }
+    return render(request, "about_author.html", context)

@@ -1,26 +1,20 @@
 <nav class="topnav">
-  <a class="topnav__brand" href="{% url 'articles' %}">Статьи для просмотра</a>
+  <i>Право и практика</i>
 
   <ul class="topnav__links">
     <li>
       <a class="topnav__link is-active" href="{% url 'articles' %}">Статьи</a>
     </li>
 
-    {% comment %}
-    <li>
-      <a class="topnav__link" href="{% url 'about' %}">Об авторе</a>
-    </li>
-    {% endcomment %}
-
     {% if request.user.is_authenticated %}
       <li>
-        <a class="topnav__link is-active" href="#">Написать статью</a>
+        <a class="topnav__link is-active" href="#">Выложить статью</a>
       </li>
       
       <li><a class="topnav__link is-active" href="{% url 'logout' %}">Выйти</a></li>
     {% endif %}
     <li>
-      <span class="topnav__link is-soon" aria-disabled="true">Об авторе</span>
+      <li><a class="topnav__link is-active" href="{% url 'about_author' %}">Об авторе</a></li>
     </li>
   </ul>
 </nav>

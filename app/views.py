@@ -43,3 +43,10 @@ def about_author(request) -> HttpResponse:
         "page_name" : 'Об авторе'
     }
     return render(request, "about_author.html", context)
+
+def post_article(request) -> HttpResponse:
+    context = {
+        "page_name":"Выложить статьи"
+    }
+    
+    return render (request, "post_article.html", context)

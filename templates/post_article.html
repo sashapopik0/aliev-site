@@ -1,1 +1,63 @@
-{% extends "base/base.html" %}
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block css %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'css/post_article.css' %}" />
+{% endblock %}
+
+{% block header %}
+  <h1 id="main-heading">Выложить статью</h1>
+{% endblock %}
+
+{% block main %}
+<div class="post">
+
+  <p class="upload-hint">
+    Загрузите файл в формате .docx до 10 МБ. Название файла станет заголовком статьи.
+  </p>
+
+  <details class="upload-help">
+    <summary>Как подготовить статью</summary>
+    <div class="upload-help__body">
+      <ol>
+        <li>Назовите файл так, как должна называться статья: имя файла станет её заголовком.</li>
+        <li>Перетащите файл в рамку ниже или нажмите на неё и выберите файл. Можно выбрать сразу несколько.</li>
+        <li>Нажмите «Выложить». Статья сразу появится на <a href="/">главной странице</a> и будет видна всем читателям.</li>
+      </ol>
+      <p class="upload-help__note">
+        Знаки «?» и «:» Windows не разрешает в именах файлов, поэтому в заголовке их не будет.
+      </p>
+    </div>
+  </details>
+
+  <form id="post-form" class="post-form" method="post" action="{% url 'post-article' %}" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <label class="dropzone">
+      <input class="dropzone__input" type="file" name="userfile" accept=".docx" multiple required />
+      <span class="dropzone__icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 16V4"></path>
+          <path d="M7 9l5-5 5 5"></path>
+          <path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"></path>
+        </svg>
+      </span>
+      <span class="dropzone__title">Перетащите файл сюда</span>
+      <span class="dropzone__sub">или нажмите, чтобы выбрать · .docx, до 10 МБ</span>
+    </label>
+
+    <ul id="file-list" class="file-list" hidden></ul>
+
+    <p id="post-status" class="post-status" role="status" hidden></p>
+
+    <button type="submit" class="post-form__submit">Выложить</button>
+  </form>
+
+</div>
+{% endblock %}
+
+{% block script %}
+  <script src="{% static 'js/post_article_ui.js' %}"></script>
+  <script src="{% static 'js/post_article.js' %}"></script>
+{% endblock %}

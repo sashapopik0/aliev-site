@@ -1,0 +1,334 @@
+/* ==========================================================
+   post_article.css — страница отправки статьи
+   Подключение: {% static 'css/post_article.css' %}
+   Палитра и шрифты те же, что в login.css и author.css
+   ========================================================== */
+
+:root{
+  --cream:      #EFE8DA;
+  --cream-soft: #F7F3EA;
+  --ink:        #1B1814;
+  --ink-soft:   #6B665A;
+  --line:       #DCD2BC;
+  --line-hover: #C6B892;
+  --paper:      #FAF8F3;
+  --danger:     #A8322A;
+  --ok:         #2F6B3F;
+}
+
+/* -------------------- контейнер -------------------- */
+.post{
+  width:100%;
+  max-width:640px;
+  margin:0 auto;
+  padding:8px 20px 64px;
+  font-family:'Manrope', system-ui, sans-serif;
+  color:var(--ink-soft);
+}
+
+/* -------------------- подсказка -------------------- */
+.upload-hint{
+  margin:0 0 14px;
+  padding:14px 18px;
+  font-size:15px;
+  line-height:1.55;
+  color:var(--ink);
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:14px;
+}
+
+/* -------------------- «Как подготовить статью» -------------------- */
+.upload-help{
+  margin:0 0 24px;
+  border:1px solid var(--line);
+  border-radius:14px;
+}
+
+.upload-help summary{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:14px 18px;
+  font-size:14px;
+  font-weight:600;
+  color:var(--ink);
+  cursor:pointer;
+  list-style:none;
+  border-radius:14px;
+}
+
+.upload-help summary::-webkit-details-marker{
+  display:none;
+}
+
+.upload-help summary::after{
+  content:"+";
+  font-size:20px;
+  font-weight:500;
+  line-height:1;
+  color:var(--ink-soft);
+}
+
+.upload-help[open] summary::after{
+  content:"\2212";
+}
+
+.upload-help summary:focus-visible{
+  outline:2px solid var(--ink);
+  outline-offset:2px;
+}
+
+.upload-help__body{
+  padding:0 18px 16px;
+  font-size:14px;
+  line-height:1.65;
+}
+
+.upload-help__body ol{
+  margin:0 0 12px;
+  padding-left:20px;
+}
+
+.upload-help__body li{
+  margin-bottom:6px;
+}
+
+.upload-help__body a{
+  color:var(--ink);
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+
+.upload-help__note{
+  margin:0;
+  font-size:13px;
+  color:var(--ink-soft);
+}
+
+/* -------------------- карточка формы -------------------- */
+.post-form{
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  padding:clamp(18px, 4vw, 30px);
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:20px;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.6) inset,
+    0 24px 48px -24px rgba(27,24,20,0.22);
+}
+
+/* -------------------- зона загрузки -------------------- */
+.dropzone{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  padding:36px 20px;
+  text-align:center;
+  background:var(--cream-soft);
+  border:1.5px dashed #B3AA95;
+  border-radius:16px;
+  cursor:pointer;
+  transition:border-color .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+
+/* настоящее поле растянуто на всю зону и невидимо:
+   клик и перетаскивание файла работают без JS */
+.dropzone__input{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  opacity:0;
+  cursor:pointer;
+}
+
+.dropzone__icon{
+  width:48px;
+  height:48px;
+  display:grid;
+  place-items:center;
+  margin-bottom:6px;
+  color:var(--ink);
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:50%;
+}
+
+.dropzone__title{
+  font-family:'Fraunces', Georgia, serif;
+  font-weight:600;
+  font-size:20px;
+  line-height:1.2;
+  color:var(--ink);
+}
+
+.dropzone__sub{
+  font-size:13px;
+  line-height:1.4;
+  color:var(--ink-soft);
+}
+
+@media (hover:hover){
+  .dropzone:hover{
+    border-color:var(--ink);
+    background:var(--paper);
+  }
+}
+
+.dropzone:focus-within{
+  border-color:var(--ink);
+  box-shadow:0 0 0 3px rgba(27,24,20,0.08);
+}
+
+.dropzone.is-dragover{
+  border-color:var(--ink);
+  background:var(--paper);
+  box-shadow:0 0 0 4px rgba(27,24,20,0.1);
+}
+
+.dropzone.is-filled{
+  border-style:solid;
+  border-color:var(--ink);
+  background:var(--paper);
+}
+
+/* -------------------- список выбранных файлов -------------------- */
+.file-list{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.file-list[hidden]{
+  display:none;
+}
+
+.file-list li{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:11px 14px;
+  font-size:14px;
+  color:var(--ink);
+  background:var(--cream-soft);
+  border:1px solid var(--line);
+  border-radius:12px;
+}
+
+.file-list__name{
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+.file-list__size{
+  flex:none;
+  font-size:13px;
+  color:var(--ink-soft);
+}
+
+.file-list li.is-invalid{
+  color:var(--danger);
+  background:rgba(168,50,42,0.06);
+  border-color:rgba(168,50,42,0.3);
+}
+
+.file-list li.is-invalid .file-list__size{
+  color:var(--danger);
+}
+
+/* -------------------- сообщение о результате -------------------- */
+.post-status{
+  margin:0;
+  padding:11px 14px;
+  font-size:14px;
+  line-height:1.4;
+  border-radius:12px;
+  border:1px solid transparent;
+}
+
+.post-status[hidden]{
+  display:none;
+}
+
+.post-status--error{
+  color:var(--danger);
+  background:rgba(168,50,42,0.07);
+  border-color:rgba(168,50,42,0.25);
+}
+
+.post-status--success{
+  color:var(--ok);
+  background:rgba(47,107,63,0.08);
+  border-color:rgba(47,107,63,0.25);
+}
+
+/* -------------------- кнопка -------------------- */
+.post-form__submit{
+  padding:14px 16px;
+  font-family:'Manrope', system-ui, sans-serif;
+  font-size:15px;
+  font-weight:600;
+  letter-spacing:0.01em;
+  color:var(--paper);
+  background:var(--ink);
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  transition:transform .15s ease, background-color .2s ease, box-shadow .2s ease, opacity .2s ease;
+}
+
+@media (hover:hover){
+  .post-form__submit:hover:not(:disabled){
+    background:#2A2620;
+    box-shadow:0 10px 24px -12px rgba(27,24,20,0.45);
+  }
+}
+
+.post-form__submit:active:not(:disabled){
+  transform:translateY(1px);
+}
+
+.post-form__submit:focus-visible{
+  outline:2px solid var(--ink);
+  outline-offset:3px;
+}
+
+.post-form__submit:disabled{
+  opacity:.45;
+  cursor:not-allowed;
+}
+
+/* -------------------- адаптация -------------------- */
+@media (max-width:480px){
+  .post{
+    padding:4px 16px 48px;
+  }
+
+  .post-form{
+    box-shadow:none;
+    border-radius:16px;
+  }
+
+  .dropzone{
+    padding:28px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .dropzone,
+  .post-form__submit{
+    transition:none;
+  }
+}

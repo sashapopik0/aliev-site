@@ -1,11 +1,14 @@
 from django.shortcuts import render, redirect
 from django.http import JsonResponse
 from django.http.response import HttpResponse
+from django.contrib.auth.views import redirect_to_login
 
 from django.contrib.auth import authenticate, login, get_user_model, logout
-from django.contrib.auth.models import User
+from .services import create_article_from_docx, ArticleError
 
 from django.views.decorators.cache import never_cache
+
+from .models import Article
 
 User = get_user_model()
 
@@ -14,6 +17,7 @@ def articles(request):
     context = {
         "page_name": "Статьи",
     }
+    
     return render(request, "articles.html", context)
 
 
@@ -44,9 +48,29 @@ def about_author(request) -> HttpResponse:
     }
     return render(request, "about_author.html", context)
 
-def post_article(request) -> HttpResponse:
-    context = {
-        "page_name":"Выложить статьи"
-    }
-    
-    return render (request, "post_article.html", context)
+def post_article(request):
+    # login_required тут не подходит: для fetch он отдаёт HTML страницы входа,
+    # и в JS снова получится ошибка «<!DOCTYPE ... is not valid JSON»
+    if not request.user.is_authenticated:
+        if request.method == "POST":
+            return JsonResponse({"created": [], "errors": ["Сессия истекла, войдите заново"]}, status=401)
+        return redirect_to_login(request.get_full_path())
+
+    if request.method == "POST":
+        files = request.FILES.getlist("userfile")
+        if not files:
+            return JsonResponse({"created": [], "errors": ["Выберите файл"]}, status=400)
+
+        created, errors = [], []
+        for uploaded in files:
+            try:
+                article = create_article_from_docx(uploaded)
+            except ArticleError as error:
+                errors.append(f"{uploaded.name}: {error}")
+            else:
+                created.append(article.title)
+
+        status = 200 if created else 400
+        return JsonResponse({"created": created, "errors": errors}, status=status)
+
+    return render(request, "post_article.html", {"page_title": "Выложить статью"})

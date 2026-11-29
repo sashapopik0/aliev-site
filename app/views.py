@@ -16,8 +16,9 @@ User = get_user_model()
 def articles(request):
     context = {
         "page_name": "Статьи",
+        "articles": Article.objects.filter(is_published=True).order_by("-created_at"),
     }
-    
+
     return render(request, "articles.html", context)
 
 
@@ -49,8 +50,6 @@ def about_author(request) -> HttpResponse:
     return render(request, "about_author.html", context)
 
 def post_article(request):
-    # login_required тут не подходит: для fetch он отдаёт HTML страницы входа,
-    # и в JS снова получится ошибка «<!DOCTYPE ... is not valid JSON»
     if not request.user.is_authenticated:
         if request.method == "POST":
             return JsonResponse({"created": [], "errors": ["Сессия истекла, войдите заново"]}, status=401)

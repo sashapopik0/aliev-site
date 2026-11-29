@@ -1,0 +1,302 @@
+/* ==========================================================
+   articles.css — страница со статьями
+   Подключение: {% static 'css/articles.css' %}
+   Палитра и шрифты те же, что на остальных страницах
+   ========================================================== */
+
+:root{
+  --cream:      #EFE8DA;
+  --cream-soft: #F7F3EA;
+  --ink:        #1B1814;
+  --ink-soft:   #6B665A;
+  --line:       #DCD2BC;
+  --line-hover: #C6B892;
+  --paper:      #FAF8F3;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+/* -------------------- общий контейнер -------------------- */
+.articles{
+  width:100%;
+  max-width:780px;
+  margin:0 auto;
+  padding:8px 20px 80px;
+  display:flex;
+  flex-direction:column;
+  gap:32px;
+  font-family:'Manrope', system-ui, sans-serif;
+  color:var(--ink-soft);
+}
+
+/* -------------------- список статей сверху -------------------- */
+.articles-index{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.articles-index a{
+  max-width:100%;
+  padding:8px 14px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font-size:13px;
+  font-weight:600;
+  color:var(--ink);
+  text-decoration:none;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:999px;
+  transition:border-color .2s ease, background-color .2s ease;
+}
+
+@media (hover:hover){
+  .articles-index a:hover{
+    border-color:var(--ink);
+  }
+}
+
+.articles-index a:focus-visible{
+  outline:2px solid var(--ink);
+  outline-offset:2px;
+}
+
+/* -------------------- карточка статьи -------------------- */
+.article{
+  scroll-margin-top:24px;
+  padding:clamp(24px, 6vw, 60px);
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:20px;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.6) inset,
+    0 24px 48px -28px rgba(27,24,20,0.22);
+}
+
+.article__head{
+  margin-bottom:clamp(24px, 4vw, 36px);
+}
+
+.article__meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:0 0 14px;
+  font-size:13px;
+  letter-spacing:0.02em;
+  color:var(--ink-soft);
+}
+
+.article__title{
+  margin:0;
+  font-family:'Fraunces', Georgia, serif;
+  font-weight:600;
+  font-size:clamp(28px, 5vw, 42px);
+  line-height:1.15;
+  letter-spacing:-0.015em;
+  color:var(--ink);
+  overflow-wrap:anywhere;
+}
+
+/* короткая линия под заголовком */
+.article__title::after{
+  content:"";
+  display:block;
+  width:44px;
+  height:2px;
+  margin-top:22px;
+  background:var(--ink);
+}
+
+/* -------------------- текст статьи -------------------- */
+/* Внутри лежит HTML из docx: p, h1-h4, ul, ol, blockquote, table, a, strong, em, sup, sub */
+.article__body{
+  font-family:Georgia, 'Times New Roman', serif;   /* у Georgia настоящий курсив */
+  font-size:clamp(17px, 2.4vw, 19px);
+  line-height:1.8;
+  color:var(--ink);
+  overflow-wrap:break-word;
+}
+
+.article__body > :first-child{
+  margin-top:0;
+}
+
+.article__body > :last-child{
+  margin-bottom:0;
+}
+
+.article__body p{
+  margin:0 0 1.2em;
+}
+
+/* буквица у первого абзаца */
+.article__body > p:first-of-type::first-letter{
+  float:left;
+  margin:0.08em 0.1em 0 0;
+  font-family:'Fraunces', Georgia, serif;
+  font-weight:600;
+  font-size:3.4em;
+  line-height:0.85;
+  color:var(--ink);
+}
+
+/* заголовки внутри статьи (главный заголовок — название файла, он выше) */
+.article__body h1,
+.article__body h2,
+.article__body h3,
+.article__body h4{
+  margin:1.8em 0 0.6em;
+  font-family:'Fraunces', Georgia, serif;
+  font-weight:600;
+  line-height:1.25;
+  letter-spacing:-0.01em;
+  color:var(--ink);
+}
+
+.article__body h1{ font-size:1.6em; }
+.article__body h2{ font-size:1.4em; }
+.article__body h3{ font-size:1.22em; }
+.article__body h4{ font-size:1.08em; }
+
+.article__body strong,
+.article__body b{
+  font-weight:700;
+}
+
+.article__body a{
+  color:var(--ink);
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:3px;
+  text-decoration-color:var(--line-hover);
+  transition:text-decoration-color .2s ease;
+}
+
+@media (hover:hover){
+  .article__body a:hover{
+    text-decoration-color:var(--ink);
+  }
+}
+
+/* списки */
+.article__body ul,
+.article__body ol{
+  margin:0 0 1.2em;
+  padding-left:1.5em;
+}
+
+.article__body li{
+  margin-bottom:0.4em;
+  padding-left:0.2em;
+}
+
+.article__body li::marker{
+  color:var(--ink-soft);
+}
+
+.article__body li > p{
+  margin-bottom:0.4em;
+}
+
+/* цитаты */
+.article__body blockquote{
+  margin:1.6em 0;
+  padding:2px 0 2px 22px;
+  border-left:2px solid var(--ink);
+  border-radius:0;
+  font-style:italic;
+  color:var(--ink-soft);
+}
+
+.article__body blockquote p:last-child{
+  margin-bottom:0;
+}
+
+/* сноски и индексы */
+.article__body sup,
+.article__body sub{
+  font-size:0.7em;
+  line-height:0;
+}
+
+/* таблицы: на узком экране прокручиваются внутри себя */
+.article__body table{
+  display:block;
+  max-width:100%;
+  margin:1.6em 0;
+  overflow-x:auto;
+  border-collapse:collapse;
+  font-family:'Manrope', system-ui, sans-serif;
+  font-size:0.88em;
+  line-height:1.5;
+}
+
+.article__body th,
+.article__body td{
+  min-width:90px;
+  padding:10px 14px;
+  text-align:left;
+  vertical-align:top;
+  border:1px solid var(--line);
+}
+
+.article__body th{
+  font-weight:600;
+  background:var(--cream-soft);
+}
+
+/* -------------------- пока нет статей -------------------- */
+.articles-empty{
+  padding:clamp(36px, 8vw, 72px) 24px;
+  text-align:center;
+  background:var(--paper);
+  border:1px dashed #B3AA95;
+  border-radius:20px;
+}
+
+.articles-empty__title{
+  margin:0 0 8px;
+  font-family:'Fraunces', Georgia, serif;
+  font-weight:600;
+  font-size:24px;
+  color:var(--ink);
+}
+
+.articles-empty__text{
+  margin:0;
+  font-size:15px;
+  color:var(--ink-soft);
+}
+
+/* -------------------- адаптация -------------------- */
+@media (max-width:480px){
+  .articles{
+    padding:4px 14px 56px;
+    gap:24px;
+  }
+
+  .article{
+    border-radius:16px;
+    box-shadow:none;
+  }
+
+  .article__body > p:first-of-type::first-letter{
+    font-size:3em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce){
+  html{
+    scroll-behavior:auto;
+  }
+
+  .articles-index a,
+  .article__body a{
+    transition:none;
+  }
+}

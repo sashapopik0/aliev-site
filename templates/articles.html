@@ -1,1 +1,48 @@
-{% extends "base/base.html" %}
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block css %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'css/articles.css' %}">
+{% endblock %}
+
+{% block header %}
+  <h1 id="main-heading">Статьи</h1>
+{% endblock %}
+
+{% block main %}
+<div class="articles">
+
+  {% if articles|length > 1 %}
+    <nav class="articles-index" aria-label="Список статей">
+      {% for article in articles %}
+        <a href="#article-{{ article.pk }}">{{ article.title }}</a>
+      {% endfor %}
+    </nav>
+  {% endif %}
+
+  {% for article in articles %}
+    <article class="article" id="article-{{ article.pk }}">
+      <header class="article__head">
+        <p class="article__meta">
+          <time datetime="{{ article.created_at|date:'Y-m-d' }}">{{ article.created_at|date:'j E Y' }}</time>
+          {% with words=article.content|striptags|wordcount %}
+            {% widthratio words 180 1 as minutes %}
+            <span aria-hidden="true">·</span>
+            <span>{% if minutes == "0" %}1{% else %}{{ minutes }}{% endif %} мин чтения</span>
+          {% endwith %}
+        </p>
+        <h2 class="article__title">{{ article.title }}</h2>
+      </header>
+
+      <div class="article__body">{{ article.content|safe }}</div>
+    </article>
+  {% empty %}
+    <div class="articles-empty">
+      <p class="articles-empty__title">Пока нет статей</p>
+      <p class="articles-empty__text">Когда автор выложит первую, она появится здесь.</p>
+    </div>
+  {% endfor %}
+
+</div>
+{% endblock %}

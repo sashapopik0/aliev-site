@@ -49,7 +49,7 @@ def docx_to_html(uploaded_file) -> str:
     return html
 
 
-def create_article_from_docx(uploaded_file) -> Article:
+def create_article_from_docx(uploaded_file, author) -> Article:
     if not uploaded_file.name.lower().endswith(".docx"):
         raise ArticleError("нужен файл .docx")
 
@@ -65,4 +65,5 @@ def create_article_from_docx(uploaded_file) -> Article:
     return Article.objects.create(
         title=title_from_filename(uploaded_file.name),
         content=body_html,
+        author=author,
     )

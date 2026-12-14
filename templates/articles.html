@@ -13,6 +13,38 @@
 {% block main %}
 <div class="articles">
 
+  <form class="article-controls" method="get" action="{% url 'articles' %}">
+    <div class="article-controls__field">
+      <label for="article-search">Поиск статей</label>
+      <input
+        id="article-search"
+        type="search"
+        name="q"
+        value="{{ search_query }}"
+        maxlength="100"
+        placeholder="Название или текст статьи"
+      >
+    </div>
+
+    <div class="article-controls__field">
+      <label for="article-sort">Сортировка</label>
+      <select id="article-sort" name="sort">
+        {% for value, label in sort_choices %}
+          <option value="{{ value }}" {% if sort_by == value %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="article-controls__actions">
+      <button class="article-controls__submit" type="submit">Показать</button>
+      {% if search_query or sort_by != "newest" %}
+        <a class="article-controls__clear" href="{% url 'articles' %}">Сбросить</a>
+      {% endif %}
+    </div>
+  </form>
+
+  <p class="articles-results" aria-live="polite">Найдено статей: {{ articles|length }}</p>
+
   {% if articles|length > 1 %}
     <nav class="articles-index" aria-label="Список статей">
       {% for article in articles %}
@@ -24,14 +56,24 @@
   {% for article in articles %}
     <article class="article" id="article-{{ article.pk }}">
       <header class="article__head">
-        <p class="article__meta">
-          <time datetime="{{ article.created_at|date:'Y-m-d' }}">{{ article.created_at|date:'j E Y' }}</time>
-          {% with words=article.content|striptags|wordcount %}
-            {% widthratio words 180 1 as minutes %}
-            <span aria-hidden="true">·</span>
-            <span>{% if minutes == "0" %}1{% else %}{{ minutes }}{% endif %} мин чтения</span>
-          {% endwith %}
-        </p>
+        <div class="article__toolbar">
+          <p class="article__meta">
+            <time datetime="{{ article.created_at|date:'Y-m-d' }}">{{ article.created_at|date:'j E Y' }}</time>
+            {% with words=article.content|striptags|wordcount %}
+              {% widthratio words 180 1 as minutes %}
+              <span aria-hidden="true">·</span>
+              <span>{% if minutes == "0" %}1{% else %}{{ minutes }}{% endif %} мин чтения</span>
+            {% endwith %}
+          </p>
+          {% if article.can_delete %}
+            <form class="article-delete-form" method="post" action="{% url 'delete-article' article.pk %}" data-delete-confirm>
+              {% csrf_token %}
+              <input type="hidden" name="q" value="{{ search_query }}">
+              <input type="hidden" name="sort" value="{{ sort_by }}">
+              <button class="article-delete-button" type="submit">Удалить статью</button>
+            </form>
+          {% endif %}
+        </div>
         <h2 class="article__title">{{ article.title }}</h2>
       </header>
 
@@ -39,10 +81,19 @@
     </article>
   {% empty %}
     <div class="articles-empty">
-      <p class="articles-empty__title">Пока нет статей</p>
-      <p class="articles-empty__text">Когда автор выложит первую, она появится здесь.</p>
+      {% if search_query %}
+        <p class="articles-empty__title">Ничего не найдено</p>
+        <p class="articles-empty__text">Попробуйте изменить поисковый запрос.</p>
+      {% else %}
+        <p class="articles-empty__title">Пока нет статей</p>
+        <p class="articles-empty__text">Когда автор выложит первую, она появится здесь.</p>
+      {% endif %}
     </div>
   {% endfor %}
 
 </div>
+{% endblock %}
+
+{% block script %}
+  <script src="{% static 'js/articles.js' %}"></script>
 {% endblock %}
